@@ -1,0 +1,122 @@
+/*
+* Copyright (C) 2023 Nordic Semiconductor ASA
+* SPDX-License-Identifier: Apache-2.0
+*/
+
+#include <zephyr/dt-bindings/regulator/npm13xx.h>
+#include <zephyr/dt-bindings/gpio/nordic-npm13xx-gpio.h>
+
+&arduino_i2c {
+	npm1300_pmic: pmic@6b {
+		compatible = "nordic,npm1300";
+		reg = <0x6b>;
+
+		pmic-int-pin = <0>; // host-int-gpios must be set by the user for this to work
+		ship-to-active-time-ms = <96>;
+		long-press-reset = "one-button";
+		npm1300_gpio: gpio-controller {
+			compatible = "nordic,npm1300-gpio";
+			gpio-controller;
+			#gpio-cells = <2>;
+			ngpios = <5>;
+		};
+
+		npm1300_regulators: regulators {
+			compatible = "nordic,npm1300-regulator";
+			
+	npm1300_buck1: BUCK1 {
+		regulator-boot-on;
+		regulator-min-microvolt = <1000000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-init-microvolt =  <2200000>;
+		regulator-initial-mode = <NPM13XX_BUCK_MODE_AUTO>;
+        retention-microvolt = <1200000>;
+		
+		
+		
+		
+	};
+
+
+
+	npm1300_buck2: BUCK2 {
+		regulator-boot-on;
+		regulator-min-microvolt = <1000000>;
+		regulator-max-microvolt = <3300000>;
+		
+		regulator-initial-mode = <NPM13XX_BUCK_MODE_AUTO>;
+        retention-microvolt = <1800000>;
+		
+		
+		
+		
+	};
+
+			
+	npm1300_ldo1: LDO1 {
+		regulator-boot-on;
+        regulator-min-microvolt = <1000000>;
+        regulator-max-microvolt = <3300000>;
+		
+		regulator-initial-mode = <NPM13XX_LDSW_MODE_LDSW>;
+
+		
+		soft-start-microamp = <25000000>;
+		
+	};
+
+
+
+	npm1300_ldo2: LDO2 {
+		regulator-boot-on;
+        regulator-min-microvolt = <1000000>;
+        regulator-max-microvolt = <3300000>;
+		
+		regulator-initial-mode = <NPM13XX_LDSW_MODE_LDSW>;
+
+		
+		soft-start-microamp = <25000000>;
+		
+	};
+
+	   };
+
+		
+	npm1300_charger: charger {
+		compatible = "nordic,npm1300-charger";
+
+		vbus-limit-microamp = <1500000>;
+    
+            thermistor-ohms = <10000>;
+            thermistor-beta = <3380>;
+            thermistor-cold-millidegrees = <1000>;
+	
+	
+	
+            
+		charging-enable;
+		trickle-microvolt = <2900000>;
+		
+		
+		dietemp-resume-millidegrees = <100000>;
+        dietemp-stop-millidegrees = <109000>;
+		term-microvolt = <4200000>;
+        term-warm-microvolt = <3600000>;
+		current-microamp = <200000>;
+		dischg-limit-microamp = <1000000>;
+		term-current-percent = <10>;
+	};
+	   
+	npm1300_leds: leds {
+		compatible = "nordic,npm1300-led";
+		nordic,led0-mode = "error";	
+nordic,led1-mode = "charging";	
+nordic,led2-mode = "host";
+	};
+	   
+    npm1300_wdt: watchdog {
+		compatible = "nordic,npm1300-wdt";
+		
+    };
+	};
+};
